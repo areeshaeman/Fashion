@@ -1,8 +1,8 @@
-import { useNavigate } from "react-router-dom";
-import products from "./products"; 
+import { useSelector} from "react-redux";
+
 
 export default function Collection() {
-  const navigate = useNavigate();
+   const products = useSelector((state) => state.products.products);
 
   return (
     <section className="bg-white">
@@ -13,7 +13,7 @@ export default function Collection() {
           {products.map((item) => (
             <div
               key={item.id}
-              onClick={() => navigate(`/collection/${item.id}`)}
+            
               className="group cursor-pointer relative rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition"
             >
               {/* IMAGE */}
